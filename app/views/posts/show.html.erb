@@ -1,0 +1,40 @@
+<% content_for :title, "#{@post.title} | Meu Blog de Estudos" %>
+
+<article class="bg-white rounded-xl border border-gray-200 p-8">
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-3"><%= @post.title %></h1>
+    <div class="flex flex-wrap items-center gap-4 text-sm text-gray-500">
+      <time><%= @post.published_at&.strftime("%d/%m/%Y") %></time>
+      <span><%= @post.reading_time %></span>
+      <% unless @post.published? %>
+        <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Rascunho</span>
+      <% end %>
+    </div>
+    <% if @post.tags_list.any? %>
+      <div class="flex flex-wrap gap-2 mt-4">
+        <% @post.tags_list.each do |tag| %>
+          <%= link_to tag, root_path(tag: tag),
+            class: "inline-block bg-indigo-50 text-indigo-700 text-xs font-medium px-3 py-1 rounded-full hover:bg-indigo-100 transition-colors no-underline" %>
+        <% end %>
+      </div>
+    <% end %>
+  </header>
+
+  <div class="prose prose-gray max-w-none text-gray-700 leading-relaxed">
+    <%= markdown(@post.content) %>
+  </div>
+
+  <footer class="mt-10 pt-6 border-t border-gray-200 flex flex-wrap items-center gap-3">
+    <% if admin? %>
+      <%= link_to "Editar", edit_post_path(@post),
+        class: "bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors no-underline" %>
+    <% end %>
+    <%= link_to "Voltar", root_path,
+      class: "bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors no-underline" %>
+    <% if admin? %>
+      <%= button_to "Excluir", @post, method: :delete,
+        class: "bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-700 transition-colors cursor-pointer",
+        data: { turbo_confirm: "Tem certeza que deseja excluir este post?" } %>
+    <% end %>
+  </footer>
+</article>

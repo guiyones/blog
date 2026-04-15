@@ -1,0 +1,6 @@
+<% content_for :title, "Editar: #{@post.title} | Meu Blog de Estudos" %>
+
+<div class="bg-white rounded-xl border border-gray-200 p-8">
+  <h1 class="text-2xl font-bold text-gray-900 mb-6">Editar Post</h1>
+  <%= render "form", post: @post %>
+</div>
